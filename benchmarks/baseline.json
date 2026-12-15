@@ -1,0 +1,192 @@
+{
+ "schema_version": 1,
+ "repo": "datar",
+ "dist_name": "datar",
+ "relation": "transitive",
+ "pinned_version": "<1,>=0.15.8",
+ "installed_version": "0.16.0",
+ "installed_version_inventory": "0.16.1",
+ "generated_at": "2026-12-15T14:08:02.160677-07:00",
+ "git": {
+  "default_branch": "master",
+  "base_ref": "origin/master",
+  "base_sha": "5ee0b16fe4e86dff654831bbdff55461cb853500",
+  "working_branch": "opt/aggressive-optimization",
+  "task": "t_322e8182",
+  "harness_commit": "e5b3fc42a1bb32775a7d3685492d68dc13386bb1",
+  "no_library_source_changes": true
+ },
+ "environment": {
+  "wsl": {
+   "wsl_distro": "Ubuntu-24.04",
+   "wsl_kernel": "6.18.40.1-microsoft-standard-WSL2",
+   "host_cpu_model": "13th Gen Intel(R) Core(TM) i9-13900",
+   "cpu_count": 32,
+   "memory_gb": 23.5,
+   "uv_version": "uv 0.11.6 (x86_64-unknown-linux-gnu)",
+   "system_python": "Python 3.12.16",
+   "load_average_at_build": [
+    0.94,
+    2.7,
+    6.21
+   ],
+   "machine_note": "shared dev box; other unrelated agent workloads (langgraph/smart-cyto) were running during measurements - every timing is a median of >=5 samples"
+  },
+  "repo_venv": {
+   "version_info": "3.9.25",
+   "include_system_site_packages": "false",
+   "uv": "0.11.6"
+  },
+  "python_version": "3.9.25",
+  "python_executable": "/home/pwwang/github/datar/.venv/bin/python"
+ },
+ "test_suite": {
+  "documented": "CI ci.yml: uv sync; uv run pytest tests/",
+  "sync_command": "uv sync",
+  "prep_command": null,
+  "test_command": "uv run pytest tests/",
+  "reproduce": "cd ~/github/datar && uv sync && uv run pytest tests/ --junitxml=<out>/junit.xml",
+  "status": "completed",
+  "counts": {
+   "tests": 463,
+   "passed": 463,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "wall_seconds": 11.709,
+  "exit_code": 0,
+  "junit_xml": "/home/pwwang/github/.opt-run/raw/tests/datar/junit.xml",
+  "failures": [],
+  "skipped_tests": [],
+  "skip_reason": null,
+  "notes": [
+   "wall_seconds is from the second (idle, sequential) pass; the first pass ran while benchmark probes were also executing and is kept as wall_seconds_pass1_concurrent_load",
+   "no pre-existing failures"
+  ],
+  "wall_seconds_pass1_concurrent_load": 104.733
+ },
+ "import_time": {
+  "command": "python -c \"import datar\"",
+  "runs": 5,
+  "import_seconds": {
+   "median": 0.292363,
+   "min": 0.270667,
+   "max": 0.312935,
+   "runs": [
+    0.302499,
+    0.312935,
+    0.28924,
+    0.292363,
+    0.270667
+   ]
+  },
+  "startup_seconds": {
+   "median": 0.006945,
+   "min": 0.00663,
+   "max": 0.007363,
+   "runs": [
+    0.006785,
+    0.007363,
+    0.007011,
+    0.006945,
+    0.00663
+   ]
+  },
+  "import_delta_median_seconds": 0.285418,
+  "python": "/home/pwwang/github/datar/.venv/bin/python",
+  "note": "fresh interpreter per sample; startup_seconds = `python -c pass` baseline; median of --runs=5"
+ },
+ "cache_probe": {
+  "kind": "pure_call",
+  "description": "datar formula build: operand + 1 on the same operand (OperatorCall, backend-independent)",
+  "measurement": {
+   "first_call_seconds": 0.001741,
+   "repeat_call_seconds_median": 2e-06,
+   "repeat_call_seconds_min": 2e-06,
+   "repeat_call_seconds_max": 8e-06,
+   "repeats": 9,
+   "repeat_runs": [
+    8e-06,
+    3e-06,
+    2e-06,
+    2e-06,
+    2e-06,
+    3e-06,
+    2e-06,
+    2e-06,
+    2e-06
+   ],
+   "first_over_repeat_ratio": 750.217
+  },
+  "note": "first_call = first evaluation on the input; repeat_call = median of 9 subsequent evaluations in the same process on the same input; first_over_repeat_ratio is the headroom a perfect memo cache would recover. The first call can include one-time lazy imports/initialization performed inside the callable (e.g. pipen-filters' slugify imports python-slugify on first use; pipen-args' Parser caches the parsed namespace after the first parse), so the ratio is an upper bound on steady-state re-computation cost."
+ },
+ "existing_benchmarks": {
+  "found": false,
+  "checked": [
+   "benchmarks/ or bench/ or asv config in repo root",
+   "tests/** for pytest-benchmark fixtures"
+  ],
+  "files": [],
+  "benchmark_test_files": [],
+  "note": "none: no benchmark suite / pytest-benchmark tests exist in repo at base commit"
+ },
+ "immunopipe_chain": {
+  "description": "measured inside immunopipe's venv (python 3.12.16) by immunopipe/benchmarks/immunopipe_chain.py",
+  "reproduce": "cd ~/github/immunopipe && uv run --no-sync python benchmarks/immunopipe_chain.py --json -",
+  "cold_imports": [
+   {
+    "module": "datar",
+    "package": "datar",
+    "runs": 5,
+    "startup_median_seconds": 0.006345,
+    "import_median_seconds": 0.266222,
+    "import_min_seconds": 0.246407,
+    "import_max_seconds": 0.286693,
+    "import_delta_median_seconds": 0.259877,
+    "import_runs": [
+     0.246407,
+     0.27087,
+     0.286693,
+     0.262451,
+     0.266222
+    ]
+   }
+  ],
+  "chain_step": {
+   "package": "datar",
+   "desc": "tibble + mutate(f.x + 1) on a 4-row frame",
+   "setup_seconds": 0.219718,
+   "status": "ok",
+   "first_call_seconds": 0.029445,
+   "repeat_call_seconds_median": 0.000652,
+   "repeat_call_seconds_min": 0.000622,
+   "repeat_call_seconds_max": 0.00096,
+   "repeats": 7,
+   "repeat_runs": [
+    0.00096,
+    0.000693,
+    0.000644,
+    0.000656,
+    0.000622,
+    0.000648,
+    0.000652
+   ],
+   "first_over_repeat_ratio": 45.13
+  }
+ },
+ "harness_files": [
+  "benchmarks/opt_baseline.py",
+  "benchmarks/baseline.json"
+ ],
+ "measurement_protocol": {
+  "test_suite_wall_seconds": "wall clock of the documented test command measured on a second, idle, sequential pass (timeout 1800s; junitxml report parsed for counts)",
+  "import_time": "fresh interpreter `python -c 'import <module>'` vs `python -c pass`, interleaved, median of 5; import_delta = median(import) - median(startup)",
+  "cache_probe": "code in benchmarks/opt_baseline.py: warm setup excluded, first call vs median of 9 repeated calls on identical input in one process",
+  "machine": "WSL Ubuntu-24.04 on Windows 11 host, see environment.wsl"
+ },
+ "raw": {
+  "tests": "/home/pwwang/github/.opt-run/raw/tests/datar",
+  "probe": "/home/pwwang/github/.opt-run/raw/probes/datar.json"
+ }
+}
