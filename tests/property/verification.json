@@ -1,0 +1,274 @@
+{
+ "repo": "datar",
+ "suite": {
+  "rc": 0,
+  "wall_s": 1.9,
+  "tail": ".............................                                            [100%]\n============================= slowest 5 durations ==============================\n0.59s call     tests/property/test_invariants.py::test_config_file_sets_default_options\n0.15s call     tests/property/test_invariants.py::test_check_unique_handles_non_string_names\n0.12s call     tests/property/test_invariants.py::test_check_unique_single_underscore_suffix\n0.11s call     tests/property/test_invariants.py::test_get_versions_includes_registered_plugin_versions\n0.07s call     tests/property/test_invariants.py::test_c_error_message_reports_args_tuple\n29 passed in 1.36s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_invariants.py::test_datar_all_declaration_matches_exports",
+   "pre_fix_commit": "8f60357af03425a268e2ed9d8240cda28fda836a",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "===== FAILURES ===================================\n__________________ test_datar_all_declaration_matches_exports __________________\n../../wt/datar/tests/property/test_invariants.py:43: in test_datar_all_declaration_matches_exports\n    assert isinstance(datar.__all__, list)\nE   AttributeError: module 'datar' has no attribute '__all__'\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_datar_all_declaration_matches_exports\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.11s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_nan_constant_is_shared_na",
+   "pre_fix_commit": "5c5b91926a6692c72fc9ed74e803005e848df580",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "_is_shared_na\n    assert base.NaN is base.NA\nE   AssertionError: assert nan is nan\nE    +  where nan = <module 'datar.base' from '/home/pwwang/github/.opt-run/property/prefix/datar-5c5b91926a/datar/base.py'>.NaN\nE    +  and   nan = <module 'datar.base' from '/home/pwwang/github/.opt-run/property/prefix/datar-5c5b91926a/datar/base.py'>.NA\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_nan_constant_is_shared_na - As...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.12s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_c_error_message_reports_args_tuple",
+   "pre_fix_commit": "5c5b91926a6692c72fc9ed74e803005e848df580",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 3.1,
+   "tail": "datar/apis/base.py:1308: in c_\n    raise _NotImplementedByCurrentBackendError(\"c\", *args)\nE   TypeError: __init__() takes from 2 to 3 positional arguments but 4 were given\nE   Falsifying example: test_c_error_message_reports_args_tuple(\nE       args=(None, None),  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_c_error_message_reports_args_tuple\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 2.57s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_verb_ast_fallback_env_precedence",
+   "pre_fix_commit": "876afac935a24c9309780dc5e6fc625b9fdaf93b",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.4,
+   "tail": "E   Falsifying example: test_verb_ast_fallback_env_precedence(\nE       # The test always failed when commented parts were varied together.\nE       verb='mutate',  # or any other generated value\nE       global_val=None,  # or any other generated value\nE       per_val=None,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_verb_ast_fallback_env_precedence\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.95s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_pipe_matches_direct_call_and_does_not_mutate",
+   "pre_fix_commit": "5f2c6876bc0eb9edbdef7e39eb0264cb5f28e7f1",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 3.5,
+   "tail": "    from datar.misc import pipe\nE   ImportError: cannot import name 'pipe' from 'datar.misc' (/home/pwwang/github/.opt-run/property/prefix/datar-5f2c6876bc/datar/misc.py)\nE   Falsifying example: test_pipe_matches_direct_call_and_does_not_mutate(\nE       value=None,\nE       extra=0,\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_pipe_matches_direct_call_and_does_not_mutate\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 3.01s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_pipe_chaining_is_composition",
+   "pre_fix_commit": "5f2c6876bc0eb9edbdef7e39eb0264cb5f28e7f1",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.1,
+   "tail": "st_invariants.py:159: in test_pipe_chaining_is_composition\n    from datar.misc import pipe\nE   ImportError: cannot import name 'pipe' from 'datar.misc' (/home/pwwang/github/.opt-run/property/prefix/datar-5f2c6876bc/datar/misc.py)\nE   Falsifying example: test_pipe_chaining_is_composition(\nE       starts=0,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_pipe_chaining_is_composition\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.64s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_reframe_api_surface",
+   "pre_fix_commit": "66a505e4e8e39bc0c48e3463bec07e71f4ebde73",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "___________________________ test_reframe_api_surface ___________________________\n../../wt/datar/tests/property/test_invariants.py:173: in test_reframe_api_surface\n    func = dplyr.reframe\ndatar/dplyr.py:29: in __getattr__\n    raise AttributeError\nE   AttributeError\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_reframe_api_surface - Attribut...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.13s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_dplyr_1_1_3_exports",
+   "pre_fix_commit": "5fe28998607dd961062ab877bdacd022018100b3",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "y', 'intersect', 'setdiff', 'setequal', 'union', 'across', ...]\nE    +  where ['Any', 'intersect', 'setdiff', 'setequal', 'union', 'across', ...] = <module 'datar.dplyr' from '/home/pwwang/github/.opt-run/property/prefix/datar-5fe2899860/datar/dplyr.py'>.__all__\nE   Falsifying example: test_dplyr_1_1_3_exports(\nE       name='pick',\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_dplyr_1_1_3_exports - Assertio...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.19s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_rows_verbs_accept_backend_kwargs",
+   "pre_fix_commit": "726a8db070e31e095d3fa0489a8ed84083820447",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.8,
+   "tail": "    assert any(p.kind is inspect.Parameter.VAR_KEYWORD for p in params.values())\nE   assert False\nE    +  where False = any(<generator object test_rows_verbs_accept_backend_kwargs.<locals>.<genexpr> at 0x776c8fea2b30>)\nE   Falsifying example: test_rows_verbs_accept_backend_kwargs(\nE       name='rows_insert',\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_rows_verbs_accept_backend_kwargs\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.26s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_allow_conflict_names_option_and_exports",
+   "pre_fix_commit": "0044a71f34b168beaf46511256452eb0d0d4d891",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 3.7,
+   "tail": "    assert get_option(\"allow_conflict_names\") is False\nE   AssertionError: assert None is False\nE    +  where None = <function get_option at 0x7b87100f50d0>('allow_conflict_names')\nE   Falsifying example: test_allow_conflict_names_option_and_exports(\nE       flag=False,\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_allow_conflict_names_option_and_exports\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.16s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_misc_module_and_hook_consistency",
+   "pre_fix_commit": "326c00b95d596742417c234a26209a58adc13bb4",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "==================== FAILURES ===================================\n____________________ test_misc_module_and_hook_consistency _____________________\n../../wt/datar/tests/property/test_invariants.py:247: in test_misc_module_and_hook_consistency\n    import datar.apis.misc as apis_misc\nE   ModuleNotFoundError: No module named 'datar.apis.misc'\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_misc_module_and_hook_consistency\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.13s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_backend_context_managers_restore",
+   "pre_fix_commit": "296ff8bf69d81fa49cb52f511b44ea1ad7e6e1e0",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 4.2,
+   "tail": "E   ModuleNotFoundError: No module named 'datar.apis.misc'\nE   Falsifying example: test_backend_context_managers_restore(\nE       # The test always failed when commented parts were varied together.\nE       outer='0',  # or any other generated value\nE       inner='0',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_backend_context_managers_restore\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 3.87s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_all_import_has_no_warnings_or_duplicate_exports",
+   "pre_fix_commit": "18330681f42fe6117f314dcc229cd828f2852667",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "flict.py:56 Builtin name \"all\" has been masked by datar.\nWARNING  datar:import_names_conflict.py:56 Builtin name \"any\" has been masked by datar.\nWARNING  datar:import_names_conflict.py:56 Builtin name \"slice\" has been masked by datar.\nWARNING  datar:import_names_conflict.py:56 Builtin name \"filter\" has been masked by datar.\n=========================== short test summary info ============================\nFAILED tests/property/test_invariants.py::test_all_import_has_no_warnings_or_duplicate_exports\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.38s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_config_file_sets_default_options",
+   "pre_fix_commit": "1e018fd9c2c13c53f3e3d38734ca568a240c1859",
+   "outcome": "error_pre_fix",
+   "rc": 3,
+   "wall_s": 0.4,
+   "tail": "r/__init__.py\", line 1, in <module>\nINTERNALERROR>     from .core import operator as _\nINTERNALERROR>   File \"/home/pwwang/github/.opt-run/property/prefix/datar-1e018fd9c2/datar/core/__init__.py\", line 3, in <module>\nINTERNALERROR>     from .utils import logger\nINTERNALERROR>   File \"/home/pwwang/github/.opt-run/property/prefix/datar-1e018fd9c2/datar/core/utils.py\", line 9, in <module>\nINTERNALERROR>     from pipda.utils import CallingEnvs\nINTERNALERROR> ImportError: cannot import name 'CallingEnvs' from 'pipda.utils' (/home/pwwang/github/datar/.venv/lib/python3.9/site-packages/pipda/utils.py)",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_options_return_contract_and_context",
+   "pre_fix_commit": "7357907430b2fa782ceed954bbe83447a05e382c",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.4,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_get_versions_basic_contract",
+   "pre_fix_commit": "36cca701b00c5ce77e8e7c699f0f2f8da75f6d7a",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.5,
+   "tail": "    from .core import operator as _\ndatar/core/__init__.py:3: in <module>\n    from .utils import logger\ndatar/core/utils.py:24: in <module>\n    from pipda.symbolic import Reference\nE   ImportError: cannot import name 'Reference' from 'pipda.symbolic' (/home/pwwang/github/datar/.venv/lib/python3.9/site-packages/pipda/symbolic.py)\n=========================== short test summary info ============================\nERROR tests/property/test_invariants.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.12s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_get_versions_includes_registered_plugin_versions",
+   "pre_fix_commit": "f04c67d9605c87952aa1e64b20a0fc8c8ce4fa9a",
+   "outcome": "PASSED_pre_fix(not_demonstrated)",
+   "rc": 0,
+   "wall_s": 3.5,
+   "tail": ".                                                                        [100%]\n1 passed in 0.29s",
+   "attempts": 4
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_dataset_lookup_case_insensitive",
+   "pre_fix_commit": "8a3128e869de86c068ea5a13352139d881b66297",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.4,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_check_unique_handles_non_string_names",
+   "pre_fix_commit": "d47a2689f2cf9224fdffb01ce150664924c2c450",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.6,
+   "tail": "    from .core import operator as _\ndatar/core/__init__.py:3: in <module>\n    from .utils import logger\ndatar/core/utils.py:17: in <module>\n    from pipda.symbolic import Reference\nE   ImportError: cannot import name 'Reference' from 'pipda.symbolic' (/home/pwwang/github/datar/.venv/lib/python3.9/site-packages/pipda/symbolic.py)\n=========================== short test summary info ============================\nERROR tests/property/test_invariants.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.14s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_check_unique_single_underscore_suffix",
+   "pre_fix_commit": "85a5ef576c59df3ad89cb7a24c27f1d25acbd81e",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.6,
+   "tail": "    from .core import operator as _\ndatar/core/__init__.py:3: in <module>\n    from .utils import logger\ndatar/core/utils.py:16: in <module>\n    from pipda.symbolic import Reference\nE   ImportError: cannot import name 'Reference' from 'pipda.symbolic' (/home/pwwang/github/datar/.venv/lib/python3.9/site-packages/pipda/symbolic.py)\n=========================== short test summary info ============================\nERROR tests/property/test_invariants.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.12s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_calendar_alphabet_constants_complete",
+   "pre_fix_commit": "0814390dc43979b2bd26aba8f97886c8907c6bbb",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.4,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_trimws_exported",
+   "pre_fix_commit": "a73bddd624e2467928045c3038b343cf0487f005",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.4,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_make_names_exported",
+   "pre_fix_commit": "a5697fb29668de0bae659cf33eb4f4d3d9ee7483",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.4,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_paste_exported_and_registered",
+   "pre_fix_commit": "4a22c68d88916b176d2db34781d5c37aa2521810",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.6,
+   "tail": "    from .core import operator as _\ndatar/core/__init__.py:3: in <module>\n    from .utils import logger\ndatar/core/utils.py:17: in <module>\n    from pipda.symbolic import Reference\nE   ImportError: cannot import name 'Reference' from 'pipda.symbolic' (/home/pwwang/github/datar/.venv/lib/python3.9/site-packages/pipda/symbolic.py)\n=========================== short test summary info ============================\nERROR tests/property/test_invariants.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.12s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_which_and_vector_functions_exported",
+   "pre_fix_commit": "000f7275f5886625c4c0db3a7cd6e28b85c09818",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.6,
+   "tail": "    from .core import operator as _\ndatar/core/__init__.py:3: in <module>\n    from .utils import logger\ndatar/core/utils.py:16: in <module>\n    from pipda.symbolic import Reference\nE   ImportError: cannot import name 'Reference' from 'pipda.symbolic' (/home/pwwang/github/datar/.venv/lib/python3.9/site-packages/pipda/symbolic.py)\n=========================== short test summary info ============================\nERROR tests/property/test_invariants.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.12s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_forcats_surface_exported",
+   "pre_fix_commit": "4052194f968ed247a7eb2bac2c8fb85edf783018",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.4,
+   "tail": "",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_tidyr_core_verbs_exported",
+   "pre_fix_commit": "15c00d215688243e54b08ee7dd4986e8e8ffd579",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.6,
+   "tail": "    from .core import operator as _datar_operator\ndatar/core/__init__.py:3: in <module>\n    from .utils import logger\ndatar/core/utils.py:12: in <module>\n    from pipda.symbolic import Reference\nE   ImportError: cannot import name 'Reference' from 'pipda.symbolic' (/home/pwwang/github/datar/.venv/lib/python3.9/site-packages/pipda/symbolic.py)\n=========================== short test summary info ============================\nERROR tests/property/test_invariants.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.12s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_pivot_longer_signature_no_typo",
+   "pre_fix_commit": "befe8b813689a57f02d80bb0739c452e43805ff4",
+   "outcome": "error_pre_fix",
+   "rc": 3,
+   "wall_s": 0.4,
+   "tail": "r/__init__.py\", line 1, in <module>\nINTERNALERROR>     from .core import operator as _\nINTERNALERROR>   File \"/home/pwwang/github/.opt-run/property/prefix/datar-befe8b8136/datar/core/__init__.py\", line 3, in <module>\nINTERNALERROR>     from .utils import logger\nINTERNALERROR>   File \"/home/pwwang/github/.opt-run/property/prefix/datar-befe8b8136/datar/core/utils.py\", line 9, in <module>\nINTERNALERROR>     from pipda.utils import CallingEnvs\nINTERNALERROR> ImportError: cannot import name 'CallingEnvs' from 'pipda.utils' (/home/pwwang/github/datar/.venv/lib/python3.9/site-packages/pipda/utils.py)",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_drop_na_signature_renamed_how",
+   "pre_fix_commit": "72ab95713716037e9174d0be147d737cd28b7442",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.6,
+   "tail": "    from .core import operator as _\ndatar/core/__init__.py:3: in <module>\n    from .utils import logger\ndatar/core/utils.py:17: in <module>\n    from pipda.symbolic import Reference\nE   ImportError: cannot import name 'Reference' from 'pipda.symbolic' (/home/pwwang/github/datar/.venv/lib/python3.9/site-packages/pipda/symbolic.py)\n=========================== short test summary info ============================\nERROR tests/property/test_invariants.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.13s",
+   "attempts": 1
+  }
+ ],
+ "errors": []
+}

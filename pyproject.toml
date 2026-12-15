@@ -42,6 +42,7 @@ dev = [
     "ipykernel>=6.31.0",
     "pardoc>=0.2.0",
     "varname>=1.0",
+    "hypothesis>=6.141.1",
 ]
 docs = [
     "mkdocs>=1.6,<2",

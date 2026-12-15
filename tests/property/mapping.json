@@ -1,0 +1,1388 @@
+{
+ "repo": "datar",
+ "tests": [
+  {
+   "nodeid": "tests/property/test_invariants.py::test_datar_all_declaration_matches_exports",
+   "invariant": "datar.__all__ exactly declares the public top-level API and `from datar import *` exports precisely those names.",
+   "primary_fix": "107e6c4b3d223be32bb7de03b8d477679c4d6aab",
+   "fix_commits": [
+    "107e6c4b3d223be32bb7de03b8d477679c4d6aab"
+   ],
+   "pre_fix_commit": "8f60357af03425a268e2ed9d8240cda28fda836a",
+   "demonstrated": "confirmed: FAILED at pre-fix 8f60357af0"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_nan_constant_is_shared_na",
+   "invariant": "base.NA and base.NaN refer to the same NaN constant and the scalar constants keep their Python identities and values.",
+   "primary_fix": "add586582dec1a94c41bbb54d46018b2e368efd4",
+   "fix_commits": [
+    "add586582dec1a94c41bbb54d46018b2e368efd4"
+   ],
+   "pre_fix_commit": "5c5b91926a6692c72fc9ed74e803005e848df580",
+   "demonstrated": "confirmed: FAILED at pre-fix 5c5b91926a"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_c_error_message_reports_args_tuple",
+   "invariant": "Calling base.c_ without a backend reports the variadic arguments as a tuple in NotImplementedByCurrentBackendError regardless of arity.",
+   "primary_fix": "add586582dec1a94c41bbb54d46018b2e368efd4",
+   "fix_commits": [
+    "add586582dec1a94c41bbb54d46018b2e368efd4"
+   ],
+   "pre_fix_commit": "5c5b91926a6692c72fc9ed74e803005e848df580",
+   "demonstrated": "confirmed: FAILED at pre-fix 5c5b91926a"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_verb_ast_fallback_env_precedence",
+   "invariant": "get_verb_ast_fallback resolves per-verb env var over global DATAR_VERB_AST_FALLBACK, normalizes verb names, and ignores empty values.",
+   "primary_fix": "9b46e00323228a50ef0269be5a81940193b549a7",
+   "fix_commits": [
+    "9b46e00323228a50ef0269be5a81940193b549a7"
+   ],
+   "pre_fix_commit": "876afac935a24c9309780dc5e6fc625b9fdaf93b",
+   "demonstrated": "confirmed: FAILED at pre-fix 876afac935"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_pipe_matches_direct_call_and_does_not_mutate",
+   "invariant": "data >> pipe(func, *args, **kwargs) equals func(data, *args, **kwargs) without mutating the input.",
+   "primary_fix": "bf9f830f25c5ed5b023cb63a5a22269e80467a41",
+   "fix_commits": [
+    "bf9f830f25c5ed5b023cb63a5a22269e80467a41"
+   ],
+   "pre_fix_commit": "5f2c6876bc0eb9edbdef7e39eb0264cb5f28e7f1",
+   "demonstrated": "confirmed: FAILED at pre-fix 5f2c6876bc"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_pipe_chaining_is_composition",
+   "invariant": "Chained pipe calls compose like nested function application.",
+   "primary_fix": "bf9f830f25c5ed5b023cb63a5a22269e80467a41",
+   "fix_commits": [
+    "bf9f830f25c5ed5b023cb63a5a22269e80467a41"
+   ],
+   "pre_fix_commit": "5f2c6876bc0eb9edbdef7e39eb0264cb5f28e7f1",
+   "demonstrated": "confirmed: FAILED at pre-fix 5f2c6876bc"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_reframe_api_surface",
+   "invariant": "dplyr.reframe is exported consistently from datar.dplyr and datar.all and behaves as a dplyr stub verb.",
+   "primary_fix": "688f3aed8694615fcc841706edfb842f3c8955ce",
+   "fix_commits": [
+    "688f3aed8694615fcc841706edfb842f3c8955ce"
+   ],
+   "pre_fix_commit": "66a505e4e8e39bc0c48e3463bec07e71f4ebde73",
+   "demonstrated": "confirmed: FAILED at pre-fix 66a505e4e8"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_dplyr_1_1_3_exports",
+   "invariant": "dplyr 1.1.3 verbs are exported consistently from datar.dplyr and datar.all and are callable.",
+   "primary_fix": "4cb40390811ee44f3d03040480fd1a25021e2f80",
+   "fix_commits": [
+    "4cb40390811ee44f3d03040480fd1a25021e2f80"
+   ],
+   "pre_fix_commit": "5fe28998607dd961062ab877bdacd022018100b3",
+   "demonstrated": "confirmed: FAILED at pre-fix 5fe2899860"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_rows_verbs_accept_backend_kwargs",
+   "invariant": "dplyr rows_* verbs expose (x, y, ...) signatures with by defaulting to None and forward backend-specific keyword arguments through **kwargs.",
+   "primary_fix": "5fe28998607dd961062ab877bdacd022018100b3",
+   "fix_commits": [
+    "5fe28998607dd961062ab877bdacd022018100b3"
+   ],
+   "pre_fix_commit": "726a8db070e31e095d3fa0489a8ed84083820447",
+   "demonstrated": "confirmed: FAILED at pre-fix 726a8db070"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_allow_conflict_names_option_and_exports",
+   "invariant": "allow_conflict_names defaults false, excludes conflict names from module __all__ while exposing underscore-suffixed variants, and is context-restorable.",
+   "primary_fix": "82eb12fc5397cac9be25c2e5d87964bdff877397",
+   "fix_commits": [
+    "82eb12fc5397cac9be25c2e5d87964bdff877397"
+   ],
+   "pre_fix_commit": "0044a71f34b168beaf46511256452eb0d0d4d891",
+   "demonstrated": "confirmed: FAILED at pre-fix 0044a71f34"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_misc_module_and_hook_consistency",
+   "invariant": "misc/pipe APIs live under the misc module and misc_api hook (no legacy other API) and datar.misc.pipe equals datar.all.pipe.",
+   "primary_fix": "f04c67d9605c87952aa1e64b20a0fc8c8ce4fa9a",
+   "fix_commits": [
+    "f04c67d9605c87952aa1e64b20a0fc8c8ce4fa9a"
+   ],
+   "pre_fix_commit": "326c00b95d596742417c234a26209a58adc13bb4",
+   "demonstrated": "confirmed: FAILED at pre-fix 326c00b95d"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_backend_context_managers_restore",
+   "invariant": "with_backend context managers on DatarOperator, base.c and array_ufunc restore the previous backend after nested use.",
+   "primary_fix": "326c00b95d596742417c234a26209a58adc13bb4",
+   "fix_commits": [
+    "326c00b95d596742417c234a26209a58adc13bb4"
+   ],
+   "pre_fix_commit": "296ff8bf69d81fa49cb52f511b44ea1ad7e6e1e0",
+   "demonstrated": "confirmed: FAILED at pre-fix 296ff8bf69"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_all_import_has_no_warnings_or_duplicate_exports",
+   "invariant": "Reloading datar.all emits no warnings, exports duplicate-free names that resolve, and covers the public non-conflict APIs of component modules.",
+   "primary_fix": "296ff8bf69d81fa49cb52f511b44ea1ad7e6e1e0",
+   "fix_commits": [
+    "296ff8bf69d81fa49cb52f511b44ea1ad7e6e1e0"
+   ],
+   "pre_fix_commit": "18330681f42fe6117f314dcc229cd828f2852667",
+   "demonstrated": "confirmed: FAILED at pre-fix 18330681f4"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_config_file_sets_default_options",
+   "invariant": "A .datar.toml file in the working directory overrides default datar options at import time, and its absence keeps defaults.",
+   "primary_fix": "0814390dc43979b2bd26aba8f97886c8907c6bbb",
+   "fix_commits": [
+    "0814390dc43979b2bd26aba8f97886c8907c6bbb"
+   ],
+   "pre_fix_commit": "1e018fd9c2c13c53f3e3d38734ca568a240c1859",
+   "demonstrated": "confirmed: ERRORED at pre-fix 1e018fd9c2"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_options_return_contract_and_context",
+   "invariant": "options() returns copies, _return controls returning previous values, and options_context restores prior values.",
+   "primary_fix": "a03f1c0ca0de1270059178e59cea151a51a6e7aa",
+   "fix_commits": [
+    "a03f1c0ca0de1270059178e59cea151a51a6e7aa"
+   ],
+   "pre_fix_commit": "7357907430b2fa782ceed954bbe83447a05e382c",
+   "demonstrated": "confirmed: ERRORED at pre-fix 7357907430"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_get_versions_basic_contract",
+   "invariant": "get_versions(prnt=False) returns a mapping with required dependency keys matching package versions; prnt=True prints aligned rows and returns None.",
+   "primary_fix": "8a3128e869de86c068ea5a13352139d881b66297",
+   "fix_commits": [
+    "8a3128e869de86c068ea5a13352139d881b66297"
+   ],
+   "pre_fix_commit": "36cca701b00c5ce77e8e7c699f0f2f8da75f6d7a",
+   "demonstrated": "confirmed: ERRORED at pre-fix 36cca701b0"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_get_versions_includes_registered_plugin_versions",
+   "invariant": "get_versions merges version mappings contributed by enabled plugins while retaining core keys.",
+   "primary_fix": "305a6e665f5ce34ac998557a21969b41b11ae957",
+   "fix_commits": [
+    "305a6e665f5ce34ac998557a21969b41b11ae957"
+   ],
+   "pre_fix_commit": "f04c67d9605c87952aa1e64b20a0fc8c8ce4fa9a",
+   "demonstrated": "NOT demonstrated: passed at pre-fix f04c67d960",
+   "note": "passed at the parent of 305a6e66 in 4 attempts: 305a6e66 is a squashed release commit (0.11.1) whose parent already exposes plugin-contributed versions; pre-fix failure not demonstrated."
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_dataset_lookup_case_insensitive",
+   "invariant": "Dataset attribute lookup is case-insensitive, resolves canonical lowercase dataset names in errors, and descr_datasets reflects the registry.",
+   "primary_fix": "a5697fb29668de0bae659cf33eb4f4d3d9ee7483",
+   "fix_commits": [
+    "a5697fb29668de0bae659cf33eb4f4d3d9ee7483"
+   ],
+   "pre_fix_commit": "8a3128e869de86c068ea5a13352139d881b66297",
+   "demonstrated": "confirmed: ERRORED at pre-fix 8a3128e869"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_check_unique_handles_non_string_names",
+   "invariant": "check_unique accepts hashable non-string names without type errors and still rejects duplicates.",
+   "primary_fix": "ba7cf586b63de7b60f875bae8e41451d8dc57ac5",
+   "fix_commits": [
+    "ba7cf586b63de7b60f875bae8e41451d8dc57ac5"
+   ],
+   "pre_fix_commit": "d47a2689f2cf9224fdffb01ce150664924c2c450",
+   "demonstrated": "confirmed: ERRORED at pre-fix d47a2689f2"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_check_unique_single_underscore_suffix",
+   "invariant": "check_unique accepts a single underscore followed by digits in names but rejects double-underscore digit or blank suffixes.",
+   "primary_fix": "84f449870acf7f677750cc9512c406781a814985",
+   "fix_commits": [
+    "84f449870acf7f677750cc9512c406781a814985"
+   ],
+   "pre_fix_commit": "85a5ef576c59df3ad89cb7a24c27f1d25acbd81e",
+   "demonstrated": "confirmed: ERRORED at pre-fix 85a5ef576c"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_calendar_alphabet_constants_complete",
+   "invariant": "letters, LETTERS, month_abb and month_name are complete aligned 26/12-element string constants without truncation.",
+   "primary_fix": "4a73b09d0862118d5ddc3e1175ea465a74d56320",
+   "fix_commits": [
+    "4a73b09d0862118d5ddc3e1175ea465a74d56320",
+    "7357907430b2fa782ceed954bbe83447a05e382c"
+   ],
+   "pre_fix_commit": "0814390dc43979b2bd26aba8f97886c8907c6bbb",
+   "demonstrated": "confirmed: ERRORED at pre-fix 0814390dc4"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_trimws_exported",
+   "invariant": "base.trimws is exported from datar.base and datar.all with identical callables.",
+   "primary_fix": "ce8f2f39525958efcb8091a22154e7ebadcfae44",
+   "fix_commits": [
+    "ce8f2f39525958efcb8091a22154e7ebadcfae44"
+   ],
+   "pre_fix_commit": "a73bddd624e2467928045c3038b343cf0487f005",
+   "demonstrated": "confirmed: ERRORED at pre-fix a73bddd624"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_make_names_exported",
+   "invariant": "base.make_names is exported from datar.base and datar.all with names and unique parameters.",
+   "primary_fix": "4052194f968ed247a7eb2bac2c8fb85edf783018",
+   "fix_commits": [
+    "4052194f968ed247a7eb2bac2c8fb85edf783018"
+   ],
+   "pre_fix_commit": "a5697fb29668de0bae659cf33eb4f4d3d9ee7483",
+   "demonstrated": "confirmed: ERRORED at pre-fix a5697fb296"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_paste_exported_and_registered",
+   "invariant": "base.paste and base.paste0 are exported consistently with documented sep and collapse parameters.",
+   "primary_fix": "aaac106e41fc302ff5fed02077b865ab9d74ca69",
+   "fix_commits": [
+    "aaac106e41fc302ff5fed02077b865ab9d74ca69"
+   ],
+   "pre_fix_commit": "4a22c68d88916b176d2db34781d5c37aa2521810",
+   "demonstrated": "confirmed: ERRORED at pre-fix 4a22c68d88"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_which_and_vector_functions_exported",
+   "invariant": "which, which_min, which_max, cov, var and max_ are exported consistently from datar.base and datar.all.",
+   "primary_fix": "85a5ef576c59df3ad89cb7a24c27f1d25acbd81e",
+   "fix_commits": [
+    "85a5ef576c59df3ad89cb7a24c27f1d25acbd81e"
+   ],
+   "pre_fix_commit": "000f7275f5886625c4c0db3a7cd6e28b85c09818",
+   "demonstrated": "confirmed: ERRORED at pre-fix 000f7275f5"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_forcats_surface_exported",
+   "invariant": "forcats public functions are callable and re-exported identically by datar.all.",
+   "primary_fix": "abdb098835a7f5ff29036474ae7c5e18257e5b58",
+   "fix_commits": [
+    "abdb098835a7f5ff29036474ae7c5e18257e5b58"
+   ],
+   "pre_fix_commit": "4052194f968ed247a7eb2bac2c8fb85edf783018",
+   "demonstrated": "confirmed: ERRORED at pre-fix 4052194f96"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_tidyr_core_verbs_exported",
+   "invariant": "Core tidyr reshaping and cleaning verbs are callable and re-exported identically by datar.all.",
+   "primary_fix": "69c2add020ea1b27f7c7ebff4bb133bd1fb1c3f3",
+   "fix_commits": [
+    "69c2add020ea1b27f7c7ebff4bb133bd1fb1c3f3"
+   ],
+   "pre_fix_commit": "15c00d215688243e54b08ee7dd4986e8e8ffd579",
+   "demonstrated": "confirmed: ERRORED at pre-fix 15c00d2156"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_pivot_longer_signature_no_typo",
+   "invariant": "pivot_longer signature exposes names_dtypes and values_dtypes without duplicated-s typos.",
+   "primary_fix": "1e018fd9c2c13c53f3e3d38734ca568a240c1859",
+   "fix_commits": [
+    "1e018fd9c2c13c53f3e3d38734ca568a240c1859"
+   ],
+   "pre_fix_commit": "befe8b813689a57f02d80bb0739c452e43805ff4",
+   "demonstrated": "confirmed: ERRORED at pre-fix befe8b8136"
+  },
+  {
+   "nodeid": "tests/property/test_invariants.py::test_drop_na_signature_renamed_how",
+   "invariant": "drop_na does not expose a bare how parameter and uses an underscore-suffixed/underscore-prefixed how argument defaulting to any.",
+   "primary_fix": "9e7128782e0e47b517480ef775cc7448d229f51a",
+   "fix_commits": [
+    "9e7128782e0e47b517480ef775cc7448d229f51a"
+   ],
+   "pre_fix_commit": "72ab95713716037e9174d0be147d737cd28b7442",
+   "demonstrated": "confirmed: ERRORED at pre-fix 72ab957137"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "66d426e4bc6570b155b43ae4aa7d21609b745ca6",
+   "date": "2026-09-02",
+   "subject": "Respect nav titles for Tutorial notebooks in mkdocs (#227)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only (mkdocs navigation configuration)"
+  },
+  {
+   "sha": "247f4be124a811d79db4a0f6ffbcc8da708fef51",
+   "date": "2026-09-01",
+   "subject": "Fix invalid MkDocs tutorial navigation indentation (#226)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only (mkdocs tutorial navigation indentation)"
+  },
+  {
+   "sha": "b4874c01e33765aa0be8b9f0d46ee318d73d4efc",
+   "date": "2026-09-02",
+   "subject": "A more streamlined and comprehensive tutorial for the repo (#225)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only (tutorial notebooks and data fixtures)"
+  },
+  {
+   "sha": "add586582dec1a94c41bbb54d46018b2e368efd4",
+   "date": "2026-05-06",
+   "subject": "fix: correct NaN assignment and improve error message in c_ function",
+   "module": "datar/apis/base.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_nan_constant_is_shared_na",
+   "reason": null
+  },
+  {
+   "sha": "107e6c4b3d223be32bb7de03b8d477679c4d6aab",
+   "date": "2026-04-15",
+   "subject": "fix: correct __all__ declaration in __init__.py",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_datar_all_declaration_matches_exports",
+   "reason": null
+  },
+  {
+   "sha": "b79da19b4f6ef9942233051e5c099a5d75808252",
+   "date": "2026-02-07",
+   "subject": "docs: update outdated notebook for filter (#223)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only (filter notebook update)"
+  },
+  {
+   "sha": "9b46e00323228a50ef0269be5a81940193b549a7",
+   "date": "2025-11-05",
+   "subject": "Add environment variables to control verb AST fallback behavior (#219)",
+   "module": "datar/apis/dplyr.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_verb_ast_fallback_env_precedence",
+   "reason": null
+  },
+  {
+   "sha": "5a506edb4265e00e46835d27fab3786b18a4677a",
+   "date": "2025-10-15",
+   "subject": "test: fix missing reframe from tests",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests only (missing reframe test import fix)"
+  },
+  {
+   "sha": "bf9f830f25c5ed5b023cb63a5a22269e80467a41",
+   "date": "2025-10-15",
+   "subject": "Add generic pipe() function to datar for applying custom functions in piping workflows (#212)",
+   "module": "datar/misc.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_pipe_matches_direct_call_and_does_not_mutate",
+   "reason": null
+  },
+  {
+   "sha": "d93b292e474eb93b8db6dda4a1ec9c848eec163c",
+   "date": "2025-07-30",
+   "subject": "docs: fix reference map links",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only (reference map links)"
+  },
+  {
+   "sha": "688f3aed8694615fcc841706edfb842f3c8955ce",
+   "date": "2025-07-30",
+   "subject": "feat: add dplyr.reframe (#210)",
+   "module": "datar/apis/dplyr.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_reframe_api_surface",
+   "reason": null
+  },
+  {
+   "sha": "5a13838039ae1293c0939bf81b3740f7083265f1",
+   "date": "2024-01-23",
+   "subject": "docs: fix typo in data.md",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only (typo in data.md)"
+  },
+  {
+   "sha": "d2e4a41592443e0f673aa8f62f0d05e200cacc4c",
+   "date": "2023-12-29",
+   "subject": "Fix typo (#197)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only (README typo)"
+  },
+  {
+   "sha": "4cb40390811ee44f3d03040480fd1a25021e2f80",
+   "date": "2023-10-05",
+   "subject": "\ud83c\udf71 Support dplyr up to 1.1.3 (#189)",
+   "module": "datar/apis/dplyr.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_dplyr_1_1_3_exports",
+   "reason": null
+  },
+  {
+   "sha": "5fe28998607dd961062ab877bdacd022018100b3",
+   "date": "2023-09-13",
+   "subject": "\ud83d\udc7d\ufe0f Align rows_*() verbs to align with dplyr 1.1.3 (#188)",
+   "module": "datar/apis/dplyr.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_rows_verbs_accept_backend_kwargs",
+   "reason": null
+  },
+  {
+   "sha": "82eb12fc5397cac9be25c2e5d87964bdff877397",
+   "date": "2023-08-10",
+   "subject": "\ud83d\udca5 Change the option for conflict names (#184)",
+   "module": "datar/all.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_allow_conflict_names_option_and_exports",
+   "reason": null
+  },
+  {
+   "sha": "6472d8c1c0378b285f546caa83348f60d44ba2a9",
+   "date": "2023-06-26",
+   "subject": "\ud83d\udd16 0.12.2 (#181)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "release/version metadata and coverage pragma only - no runtime behaviour change"
+  },
+  {
+   "sha": "2a601fbd2af4a5a12d42bcfce9c5db3da5171425",
+   "date": "2023-04-13",
+   "subject": "0.12.1 (#179)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "release/version metadata only (datar/__init__.py)"
+  },
+  {
+   "sha": "89fc2433763f92f917173986826bbb821c5245f8",
+   "date": "2023-04-12",
+   "subject": "0.12.0 (#178)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "release/version bump and storms dataset metadata/data refresh only - no API behaviour change"
+  },
+  {
+   "sha": "e1d844d8bb3257885aa8799f6be4c630aa2302b5",
+   "date": "2023-03-28",
+   "subject": "Added import f to plotnine on README.md (#177)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only (README plotnine import example)"
+  },
+  {
+   "sha": "9573e49faf8ee231e56ed34d01675cd5c79d9ec7",
+   "date": "2023-03-06",
+   "subject": "0.11.2 (#174)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing/return annotation only - no runtime behaviour change"
+  },
+  {
+   "sha": "305a6e665f5ce34ac998557a21969b41b11ae957",
+   "date": "2022-12-15",
+   "subject": "0.11.1 (#164)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_get_versions_includes_registered_plugin_versions",
+   "reason": null
+  },
+  {
+   "sha": "f04c67d9605c87952aa1e64b20a0fc8c8ce4fa9a",
+   "date": "2022-12-15",
+   "subject": "0.11.0 (#163)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_misc_module_and_hook_consistency",
+   "reason": null
+  },
+  {
+   "sha": "326c00b95d596742417c234a26209a58adc13bb4",
+   "date": "2022-12-09",
+   "subject": "0.10.3 (#160)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_backend_context_managers_restore",
+   "reason": null
+  },
+  {
+   "sha": "296ff8bf69d81fa49cb52f511b44ea1ad7e6e1e0",
+   "date": "2022-12-07",
+   "subject": "0.10.2 (#159)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_all_import_has_no_warnings_or_duplicate_exports",
+   "reason": null
+  },
+  {
+   "sha": "18330681f42fe6117f314dcc229cd828f2852667",
+   "date": "2022-12-04",
+   "subject": "0.10.1 (#158)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "dependency upgrade (simplug) and version metadata only - no isolated runtime invariant"
+  },
+  {
+   "sha": "1c342ee027a37e640262142b4fcd03b035ab3a9b",
+   "date": "2022-10-13",
+   "subject": "Fix CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI configuration only"
+  },
+  {
+   "sha": "6b1d9cc3d5eb5fbf766df9267af3dbef17d01562",
+   "date": "2022-10-13",
+   "subject": "[0.9.1] Fix tests",
+   "module": "datar/dplyr/group_data.py",
+   "kind": "code",
+   "test": null,
+   "reason": "test-focused correction in historical datar.dplyr.group_data module; dplyr implementations moved to external backend plugin"
+  },
+  {
+   "sha": "c0c4b6341af30572998682d18a45b92203bca4c4",
+   "date": "2022-09-13",
+   "subject": "0.9.0 (#143)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend implementations (weighted_mean, broadcast, groupby) moved to external backend plugin; current package exposes backend-dispatched stubs"
+  },
+  {
+   "sha": "cd2595b4b4c25828ce00e3a064524101a4e8f050",
+   "date": "2022-08-25",
+   "subject": "\ud83d\udd16 0.8.6 (#134)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend fixes (weighted_mean on grouped data, distinct) in removed datar modules; now external backend plugin"
+  },
+  {
+   "sha": "4f9c2a3476ddb23f47c9fe48f5cd5bb9e612981e",
+   "date": "2022-05-23",
+   "subject": "\ud83d\udd16 0.8.5 (#125)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend join fix (columns missing after mapping join) in removed datar.dplyr.join; now external backend plugin"
+  },
+  {
+   "sha": "4f282c755b95361e1aba66427980a513cd6b6eb3",
+   "date": "2022-05-14",
+   "subject": "0.8.4 (#120)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "optional-dependency error message changes in removed base bessel/string/funs modules; backend moved to external plugin"
+  },
+  {
+   "sha": "ba50a00149000f4048a3e07cf5710468e7122cbf",
+   "date": "2022-05-12",
+   "subject": "0.8.3 (#119)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "dependency and version upgrades (pipda, thon-simpleconf) only - no runtime invariant in current package"
+  },
+  {
+   "sha": "4e1e0cd769daa227d8ed8b4d12fa951e95fde124",
+   "date": "2022-05-10",
+   "subject": "0.8.2 (#118)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend fixes (base.match, glimpse) in removed modules plus config-loader swap to simpleconf; no isolated current runtime behaviour"
+  },
+  {
+   "sha": "4a73b09d0862118d5ddc3e1175ea465a74d56320",
+   "date": "2022-04-18",
+   "subject": "\ud83d\udd16 0.8.1 (#113)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_calendar_alphabet_constants_complete",
+   "reason": null
+  },
+  {
+   "sha": "0814390dc43979b2bd26aba8f97886c8907c6bbb",
+   "date": "2022-04-12",
+   "subject": "\ud83d\udd16 0.8.0 (#110)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_config_file_sets_default_options",
+   "reason": null
+  },
+  {
+   "sha": "1e018fd9c2c13c53f3e3d38734ca568a240c1859",
+   "date": "2022-04-07",
+   "subject": "\ud83d\udd16 0.7.2 (#106)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_pivot_longer_signature_no_typo",
+   "reason": null
+  },
+  {
+   "sha": "befe8b813689a57f02d80bb0739c452e43805ff4",
+   "date": "2022-03-28",
+   "subject": "0.7.1 (#101)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend SettingWithCopyWarning fix in removed datar.tidyr.pivot_wider; now external backend plugin"
+  },
+  {
+   "sha": "15b39bee128f912c00c31296219f9dbf934e8dfb",
+   "date": "2022-03-28",
+   "subject": "One more very small syntax fix (#100)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only (README syntax fix)"
+  },
+  {
+   "sha": "7f3005ae83259afd63de82623c10bc5af5082e1e",
+   "date": "2022-03-28",
+   "subject": "Small typo fix (#99)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only (README typo fix)"
+  },
+  {
+   "sha": "a03f1c0ca0de1270059178e59cea151a51a6e7aa",
+   "date": "2022-03-23",
+   "subject": "\ud83d\udd16 0.7.0 (#97)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_options_return_contract_and_context",
+   "reason": null
+  },
+  {
+   "sha": "7357907430b2fa782ceed954bbe83447a05e382c",
+   "date": "2022-03-23",
+   "subject": "\ud83d\udd16 0.6.4 (#95)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_calendar_alphabet_constants_complete",
+   "reason": null
+  },
+  {
+   "sha": "e67e8e0afe2ade3c3a1bc927465383114b2eae03",
+   "date": "2022-03-15",
+   "subject": "\ud83e\ude79 Make `base.ntile()` labels 1-based (#92)",
+   "module": "datar/base/string.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend rank/string fixes (ntile labels, grouped paste) in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "4db4f0a2cbad57f6932ee54c9963af46fc3a4d63",
+   "date": "2022-03-15",
+   "subject": "0.6.3 (#91)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend grouped-data fixes (diff, rep, c, forcats, operators) in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "4d8d3d555de4cdcdad6f8bf89531440e0e72f826",
+   "date": "2022-03-12",
+   "subject": "\ud83d\udd16 0.6.2 (#88)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend operator/rename/relocate fixes in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "ac7cf21b7ef4ffd35771db3c18930d1b951ef6fc",
+   "date": "2022-03-09",
+   "subject": "0.6.1 (#84)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend rep/TibbleGrouped fix in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "27faeba65812449372284388cb72339bc694f884",
+   "date": "2022-03-06",
+   "subject": "0.6.0 (#83)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "large backend refactor (group_by, mutate, summarise, broadcast) replaced by pipda/backend plugin architecture; no current runtime invariant"
+  },
+  {
+   "sha": "d033de0ab53c9b640beb0d2314df005c06f26c33",
+   "date": "2022-02-03",
+   "subject": "\ud83d\udc7d\ufe0f Fix for pandas 1.4",
+   "module": "datar/base/arithmetic.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas 1.4 compatibility changes in removed backend modules; backend now external plugin"
+  },
+  {
+   "sha": "bdd66348ec52f661ce71d275f7319077794e3753",
+   "date": "2022-02-03",
+   "subject": "Hotfix for types registered for `base.proportions` (#77)",
+   "module": "datar/base/verbs.py",
+   "kind": "code",
+   "test": null,
+   "reason": "type-registration hotfix for base.proportions in old pandas backend; current base.proportions is a backend-dispatched stub"
+  },
+  {
+   "sha": "6cde49d9e2a22d9fa0347ff937a23bd38c0e882a",
+   "date": "2021-12-27",
+   "subject": "\ud83d\udc1b Fix #71: semi_join returns duplicated rows (#75)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend semi_join duplicate-row fix in removed datar.dplyr.join; now external backend plugin"
+  },
+  {
+   "sha": "0c1af48e6f1ddb509e9839d1e9345b4744f02674",
+   "date": "2021-10-20",
+   "subject": "0.5.4 (#70)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend filter/slice group_data fixes in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "4e2b5db026ad35918954576badef9951928c0cb1",
+   "date": "2021-10-04",
+   "subject": "0.5.3 (#66)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend arrange/join fixes in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "73c58da4685da63e80a972efee067d7bcf633ca6",
+   "date": "2021-09-21",
+   "subject": "0.5.2 (#61)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "release metadata, dataset metadata and logging/lint changes only - no isolated current runtime invariant"
+  },
+  {
+   "sha": "ce8f2f39525958efcb8091a22154e7ebadcfae44",
+   "date": "2021-09-16",
+   "subject": "0.5.1 (#59)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_trimws_exported",
+   "reason": null
+  },
+  {
+   "sha": "a73bddd624e2467928045c3038b343cf0487f005",
+   "date": "2021-09-03",
+   "subject": "Add docs for forcats (#53)",
+   "module": "datar/base/table.py",
+   "kind": "code",
+   "test": null,
+   "reason": "forcats backend/grouped-data fixes in removed modules; current package only carries API registration and docs"
+  },
+  {
+   "sha": "abdb098835a7f5ff29036474ae7c5e18257e5b58",
+   "date": "2021-09-02",
+   "subject": "0.5.0 (#52)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_forcats_surface_exported",
+   "reason": null
+  },
+  {
+   "sha": "4052194f968ed247a7eb2bac2c8fb85edf783018",
+   "date": "2021-08-16",
+   "subject": "0.4.4 (#49)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_make_names_exported",
+   "reason": null
+  },
+  {
+   "sha": "a5697fb29668de0bae659cf33eb4f4d3d9ee7483",
+   "date": "2021-08-08",
+   "subject": "0.4.3 (#46)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_dataset_lookup_case_insensitive",
+   "reason": null
+  },
+  {
+   "sha": "8a3128e869de86c068ea5a13352139d881b66297",
+   "date": "2021-08-02",
+   "subject": "0.4.2 (#44)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_get_versions_basic_contract",
+   "reason": null
+  },
+  {
+   "sha": "36cca701b00c5ce77e8e7c699f0f2f8da75f6d7a",
+   "date": "2021-07-22",
+   "subject": "0.4.1 (#43)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend join mapping fix in removed datar.dplyr.join; now external backend plugin"
+  },
+  {
+   "sha": "0d92550664bbfaa025a63cb69d77912d364733f8",
+   "date": "2021-07-16",
+   "subject": "0.4.0 (#39)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend grouped/pivot_longer changes in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "c95a4b46e3c88a8283a6bdc6bff3e3d5fcbac2bd",
+   "date": "2021-07-13",
+   "subject": "0.3.2 (#34)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend fixes and as_character argument changes in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "0b68a3105a52274b8e680714fe991ac2fb976297",
+   "date": "2021-07-07",
+   "subject": "0.3.1 (#24)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "dependency/pipda upgrade and pandas test-compatibility updates only - no isolated runtime invariant"
+  },
+  {
+   "sha": "9e7128782e0e47b517480ef775cc7448d229f51a",
+   "date": "2021-07-01",
+   "subject": "0.3.0 (#22)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_drop_na_signature_renamed_how",
+   "reason": null
+  },
+  {
+   "sha": "72ab95713716037e9174d0be147d737cd28b7442",
+   "date": "2021-06-29",
+   "subject": "0.2.3 (#21)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas 1.2 compatibility and base.table fixes in removed backend modules; now external backend plugin"
+  },
+  {
+   "sha": "aaac106e41fc302ff5fed02077b865ab9d74ca69",
+   "date": "2021-06-24",
+   "subject": "0.2.2 (#19)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_paste_exported_and_registered",
+   "reason": null
+  },
+  {
+   "sha": "4a22c68d88916b176d2db34781d5c37aa2521810",
+   "date": "2021-06-23",
+   "subject": "Update docs (#18)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only (TODO/porting rules/mkdocs docs)"
+  },
+  {
+   "sha": "35156bbc66182ab722189d90e84dc44221461cbe",
+   "date": "2021-06-22",
+   "subject": "Add all reference maps (#17)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend group_data observed-values fix in removed datar.core.grouped; now external backend plugin"
+  },
+  {
+   "sha": "ba7cf586b63de7b60f875bae8e41451d8dc57ac5",
+   "date": "2021-06-21",
+   "subject": "Docs fixing (#16)",
+   "module": "datar/base/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_check_unique_handles_non_string_names",
+   "reason": null
+  },
+  {
+   "sha": "84f449870acf7f677750cc9512c406781a814985",
+   "date": "2021-06-21",
+   "subject": "0.2.0 (#15)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_check_unique_single_underscore_suffix",
+   "reason": null
+  },
+  {
+   "sha": "85a5ef576c59df3ad89cb7a24c27f1d25acbd81e",
+   "date": "2021-06-15",
+   "subject": "0.1.1 (#13)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_which_and_vector_functions_exported",
+   "reason": null
+  },
+  {
+   "sha": "000f7275f5886625c4c0db3a7cd6e28b85c09818",
+   "date": "2021-06-14",
+   "subject": "0.1.0 (#11)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend default values_fn and tibble reconstruction changes in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "69c2add020ea1b27f7c7ebff4bb133bd1fb1c3f3",
+   "date": "2021-06-07",
+   "subject": "0.0.7 (#10)",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": "tests/property/test_invariants.py::test_tidyr_core_verbs_exported",
+   "reason": null
+  },
+  {
+   "sha": "61b1bb01d2ccb652d5a9807372389b192b3c49a6",
+   "date": "2021-05-25",
+   "subject": "Fix testing coverage for dplyr",
+   "module": "datar/dplyr/tidyselect.py",
+   "kind": "code",
+   "test": null,
+   "reason": "coverage/test-only adjustment in historical tidyselect module; no runtime behaviour change"
+  },
+  {
+   "sha": "445c540b692046e7dbbc69dbefa41cde09ca5400",
+   "date": "2021-05-24",
+   "subject": "Fix multiple acrosses in dplyr.summarise.",
+   "module": "datar/dplyr/across.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend across/summarise fix in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "7fa60d2ffdf7ea6fb6726739f26cf360c40a526b",
+   "date": "2021-05-18",
+   "subject": "Fix across API",
+   "module": "datar/core/collections.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend across API fix in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "d25145c28f2ce0f38de3a77880a4ea43c82b2be3",
+   "date": "2021-04-27",
+   "subject": "Fix operator to see if mkapi works",
+   "module": "datar/core/exceptions.py",
+   "kind": "code",
+   "test": null,
+   "reason": "mkapi documentation/operator introspection workaround; operator runtime now delegated to backend plugin"
+  },
+  {
+   "sha": "1ffdb75950fae99e19d8d549af46b55ebc650b64",
+   "date": "2021-04-27",
+   "subject": "Fix recode",
+   "module": "datar/core/grouped.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend recode fix in removed datar.dplyr.recode; now external backend plugin"
+  },
+  {
+   "sha": "11fcee5eec12f2158b60e60683d6e9074d3557d3",
+   "date": "2021-04-27",
+   "subject": "Fix linting",
+   "module": "datar/base/verbs.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing/lint/style only - no runtime change"
+  },
+  {
+   "sha": "e49c582583ed0f6e37e26d4e97e27a3c72f296d7",
+   "date": "2021-04-26",
+   "subject": "FIx coverage for dplyr",
+   "module": "datar/core/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "coverage/test-only changes in historical dplyr modules; no runtime behaviour change"
+  },
+  {
+   "sha": "a610297295797546b81f516c12fe2a869b42ef00",
+   "date": "2021-04-16",
+   "subject": "FIx notebooks",
+   "module": "datar/base/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "notebook/example-driven internal API fixes in removed modules; no current runtime invariant"
+  },
+  {
+   "sha": "ddc749c605178b5d850945b978dad5efe8c30615",
+   "date": "2021-04-16",
+   "subject": "Fix setNames",
+   "module": "datar/core/defaults.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend setNames/grouped rename/select fixes in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "f7b234fdabf601fae13c65ce2edf7df2ae3a7f7b",
+   "date": "2021-04-16",
+   "subject": "Fix setNames",
+   "module": "datar/datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "setNames fixes in removed datar/stats/utils modules; modules removed/superseded"
+  },
+  {
+   "sha": "77c3d71cf9b42d49fa3bfc7c5dd1c77dc2458233",
+   "date": "2021-04-16",
+   "subject": "Fix rowwise",
+   "module": "datar/dplyr/arrange.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend rowwise fixes in removed dplyr modules; now external backend plugin"
+  },
+  {
+   "sha": "a5f90ef000cdc1947fd7b74b5b8e4a13e80bcfb8",
+   "date": "2021-04-16",
+   "subject": "Fix rename",
+   "module": "datar/dplyr/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend rename fix in removed dplyr modules; now external backend plugin"
+  },
+  {
+   "sha": "274823bdd06cb99f86d3f293445ad45816e62341",
+   "date": "2021-04-15",
+   "subject": "Fix bind",
+   "module": "datar/core/grouped.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend bind fix in removed dplyr modules; now external backend plugin"
+  },
+  {
+   "sha": "ee074b94a961c8254f6a36c371331e6665a2cd49",
+   "date": "2021-04-15",
+   "subject": "Fix rank",
+   "module": "datar/dplyr/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend rank fix in removed dplyr modules; now external backend plugin"
+  },
+  {
+   "sha": "7fbebf993ae140f3887805b521b7094536fb2ecd",
+   "date": "2021-04-15",
+   "subject": "Fix slice",
+   "module": "datar/dplyr/slice.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend slice fix in removed dplyr module; now external backend plugin"
+  },
+  {
+   "sha": "4d3984c933472d161982d9a765c0239dc82c51b0",
+   "date": "2021-04-15",
+   "subject": "Fix slice",
+   "module": "datar/core/grouped.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend slice/grouped fixes in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "87005b67343212ac051e5312da10cc50187db0d7",
+   "date": "2021-04-14",
+   "subject": "Fix distinct",
+   "module": "datar/dplyr/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend distinct fix in removed dplyr modules; now external backend plugin"
+  },
+  {
+   "sha": "8ca0045c380bd0c8d0aa862e718ee2e3d284182b",
+   "date": "2021-04-14",
+   "subject": "Fix filter",
+   "module": "datar/core/grouped.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend filter fix in removed dplyr modules; now external backend plugin"
+  },
+  {
+   "sha": "b204380f8e745f363dd79402705e38c683995489",
+   "date": "2021-04-14",
+   "subject": "Fix summarise",
+   "module": "datar/dplyr/summarise.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend summarise fix in removed dplyr module; now external backend plugin"
+  },
+  {
+   "sha": "39d9943232c4f672b26ed3d674edd6fad648b749",
+   "date": "2021-04-14",
+   "subject": "Fix relocate",
+   "module": "datar/dplyr/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend relocate fix in removed dplyr modules; now external backend plugin"
+  },
+  {
+   "sha": "e74f3d3fc41ec13615bf306c55c989aa82114919",
+   "date": "2021-04-14",
+   "subject": "Fix rowwise",
+   "module": "datar/base/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend rowwise fix in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "818c0c5adaa81941688b7a94d898fd040ec543aa",
+   "date": "2021-04-14",
+   "subject": "Fix if_else/case_when",
+   "module": "datar/dplyr/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend if_else/case_when fix in removed dplyr modules; now external backend plugin"
+  },
+  {
+   "sha": "a7166c76da8f3c63b02911a5ccb45d4731771c9d",
+   "date": "2021-04-13",
+   "subject": "Fix group_by",
+   "module": "datar/core/utils.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend group_by fix in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "b8b1a9628c097d3817b52bb2d300ed8887d2b6d6",
+   "date": "2021-04-13",
+   "subject": "Fix across",
+   "module": "datar/core/middlewares.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend across fix in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "9975267832919e1e0649da9a58a2ee09151ffb0b",
+   "date": "2021-04-13",
+   "subject": "Fix arrange",
+   "module": "datar/core/grouped.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend arrange/group_by fix in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "8addd1a0aecd83a5f1c1613fa11460a67d843e80",
+   "date": "2021-04-13",
+   "subject": "Fix group_by",
+   "module": "datar/base/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend group_by fix in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "77efbcede6a66025355bc0b359829cc9658fa4ec",
+   "date": "2021-04-07",
+   "subject": "Fix dependency",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "dependency metadata only (pyproject.toml)"
+  },
+  {
+   "sha": "356dc80be526147b945bfba7b58668e3686f13e1",
+   "date": "2021-04-07",
+   "subject": "Fix linting",
+   "module": "datar/base/funcs.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing/lint/style only - no runtime change"
+  },
+  {
+   "sha": "45d04990dedbaf2aa87ff51dcee234c036761099",
+   "date": "2021-04-07",
+   "subject": "Fix numpy warning, add python3.9 in CI",
+   "module": "datar/core/types.py",
+   "kind": "code",
+   "test": null,
+   "reason": "numpy warning suppression in removed datar.core.types module; no runtime path in current package"
+  },
+  {
+   "sha": "027c88c68267ced9c128eb4e44b4bf2bb9e04b8c",
+   "date": "2021-04-07",
+   "subject": "Fix joins",
+   "module": "datar/dplyr/funcs.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend joins fix in removed dplyr modules; now external backend plugin"
+  },
+  {
+   "sha": "2e2790704e99516efcfd08acf5cb468e54c7ac97",
+   "date": "2021-04-07",
+   "subject": "Fix rowwise summarise",
+   "module": "datar/dplyr/verbs.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend rowwise summarise fix in removed dplyr modules; now external backend plugin"
+  },
+  {
+   "sha": "0743c5a869f288a2498d1c59154ebaceeec619ff",
+   "date": "2021-04-05",
+   "subject": "Fix base.Re",
+   "module": "datar/base/funcs.py",
+   "kind": "code",
+   "test": null,
+   "reason": "historical base.Re/operator fix in removed modules; current base API exposes backend-dispatched stubs"
+  },
+  {
+   "sha": "b03d7e2dba1c3a4f66e04029b135ba0fa0f75f1c",
+   "date": "2021-04-03",
+   "subject": "Fix tests",
+   "module": "datar/core/types.py",
+   "kind": "code",
+   "test": null,
+   "reason": "test/type adjustments accompanying historical test fixes; no isolated runtime behaviour in current package"
+  },
+  {
+   "sha": "8295c2599a11e02f25bf1911c0e2efda07cd0ce7",
+   "date": "2021-03-31",
+   "subject": "Need to fix dplyr filter tests",
+   "module": "datar/base/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend filter/verb fixes in removed modules; now external backend plugin"
+  },
+  {
+   "sha": "4e24ab766eb5077a5849a8334ad17e81542aa242",
+   "date": "2021-03-30",
+   "subject": "Fix notebooks",
+   "module": "datar/core/operator.py",
+   "kind": "code",
+   "test": null,
+   "reason": "notebook example fixes and internal operator/verb changes in removed modules; no current runtime invariant"
+  },
+  {
+   "sha": "753d8212c6b4fc8f056b6cbe233917e6ad75e650",
+   "date": "2021-03-29",
+   "subject": "FIx dplyr count",
+   "module": "datar/core/middlewares.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pandas-backend count fix in removed dplyr modules; now external backend plugin"
+  },
+  {
+   "sha": "8d5d0cfb47b64faa40611693762930ce0b5fc364",
+   "date": "2021-03-21",
+   "subject": "Fix with latest pipda",
+   "module": "datar/core/middlewares.py",
+   "kind": "code",
+   "test": null,
+   "reason": "compatibility update for newer pipda in removed internal modules; superseded by current pipda/backend architecture"
+  },
+  {
+   "sha": "f9445e41cdc8be576f45214d313ca6ee2019130d",
+   "date": "2021-03-06",
+   "subject": "Try fixing mkapi",
+   "module": "datar/datasets/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "docs/mkapi metadata compatibility only - no runtime behaviour change"
+  },
+  {
+   "sha": "96dce80123a7f93d100287f46086190c1d5e4a05",
+   "date": "2021-03-06",
+   "subject": "Try fixing mkapi",
+   "module": "datar/datasets/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "docs/mkapi metadata compatibility only - no runtime behaviour change"
+  },
+  {
+   "sha": "7f7dff3c74289dd3efbfb07f8697bf059ffb6620",
+   "date": "2021-03-05",
+   "subject": "Fix linting",
+   "module": "datar/__init__.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing/lint/style only - no runtime change"
+  },
+  {
+   "sha": "c2ad6d6f16df8370ed1c6e5463327def909967ca",
+   "date": "2021-02-25",
+   "subject": "Fix group_by",
+   "module": "plyrda/funcs.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pre-0.1 plyrda group_by implementation fix; plyrda modules removed in pipda rewrite"
+  },
+  {
+   "sha": "1a2b58238605c22a30c4c97883e199859e2b4395",
+   "date": "2021-02-25",
+   "subject": "Fix arrange",
+   "module": "plyrda/funcs.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pre-0.1 plyrda arrange implementation fix; plyrda modules removed in pipda rewrite"
+  },
+  {
+   "sha": "77922176f17d88c22a36f7ba0ee33673baed5dd3",
+   "date": "2021-02-25",
+   "subject": "Fix all across",
+   "module": "plyrda/funcs.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pre-0.1 plyrda across implementation fix; plyrda modules removed in pipda rewrite"
+  },
+  {
+   "sha": "83f107eb1e1f89f2f2cc6f326d88cbf48c998914",
+   "date": "2021-02-25",
+   "subject": "Fix across",
+   "module": "plyrda/funcs.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pre-0.1 plyrda across implementation fix; plyrda modules removed in pipda rewrite"
+  },
+  {
+   "sha": "2c95fbd18300f6e15183460ec2035e3e01044b8b",
+   "date": "2021-02-24",
+   "subject": "Fix select and mutate",
+   "module": "plyrda/contexts.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pre-0.1 plyrda select/mutate implementation fix; plyrda modules removed in pipda rewrite"
+  },
+  {
+   "sha": "782d38533e1266cce8a76657cd2ba04751eef077",
+   "date": "2020-12-01",
+   "subject": "Fix mutate with single dummy variable",
+   "module": "plyrda/utils.py",
+   "kind": "code",
+   "test": null,
+   "reason": "pre-0.1 plyrda mutate implementation fix; plyrda modules removed in pipda rewrite"
+  },
+  {
+   "sha": "997ddce6ecd667d2a072a79495c4d4b3bb5d3759",
+   "date": "2020-11-29",
+   "subject": "Fix docs",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only (README/mkdocs docs)"
+  },
+  {
+   "sha": "1849b1973071772dd0f53fef84a8c936763f6d61",
+   "date": "2020-11-29",
+   "subject": "FIx mkdocs and README",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only (README/mkdocs docs)"
+  }
+ ]
+}
