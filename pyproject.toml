@@ -31,6 +31,7 @@ Repository = "https://github.com/pwwang/datar"
 
 [dependency-groups]
 dev = [
+    "hypothesis>=6,<7",
     "pytest>=8.1,<9",
     "pytest-cov>=6,<7",
     "flake8",
